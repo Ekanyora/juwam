@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7B4EA0"><title>JUWAM | International Tours & Travel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="assets/js/whatsapp.js" defer></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+:root{--jp:#7B4EA0;--jd:#47285F;--js:#f3ecf7;--jg:rgba(118,81,139,.4)}
+html{scroll-behavior:smooth}
+.jr-pg{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--jp),#e7b3ff);z-index:9999;pointer-events:none}
+.page-hero{position:relative;overflow:hidden}
+.page-hero .container{position:relative;z-index:2}
+.jr-orb{position:absolute;right:-80px;top:-70px;width:340px;height:340px;border-radius:50%;background:var(--jp);filter:blur(60px);opacity:.45;animation:jf 12s ease-in-out infinite}
+@keyframes jf{50%{transform:translate(-30px,28px) scale(1.12)}}
+.jr-ticker{position:relative;z-index:2;margin-top:34px;overflow:hidden;border-block:1px solid rgba(255,255,255,.22);padding:11px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.jr-ticker div{display:flex;gap:34px;width:max-content;animation:js 55s linear infinite;font-style:italic;opacity:.9}
+.jr-ticker span{white-space:nowrap}
+.jr-ticker:hover div{animation-play-state:paused}
+@keyframes js{to{transform:translateX(-50%)}}
+.jr-chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:0 0 28px}
+.jr-chip{border:1.5px solid var(--jp);color:var(--jp);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-size:.9rem;transition:.25s}
+.jr-chip:hover{transform:translateY(-2px)}
+.jr-chip.on{background:var(--jp);color:#fff;box-shadow:0 8px 20px -8px var(--jg)}
+#jrGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;grid-auto-flow:dense}
+.jr-card{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:24px;overflow:hidden;border:1px solid #eadff1;cursor:pointer;transition:transform .35s,box-shadow .35s}
+.jr-card:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 28px 50px -28px var(--jg)}
+.jr-card[hidden]{display:none}
+.jr-card.feat{grid-column:span 2;flex-direction:row}
+.jr-card.feat .jr-pic{flex:1.2;min-height:340px}
+.jr-card.feat .jr-body{flex:1;justify-content:center}
+.jr-card.feat h3{font-size:2rem}
+@media(max-width:700px){.jr-card.feat{grid-column:auto;flex-direction:column}.jr-card.feat .jr-pic{min-height:240px}}
+.jr-pic{position:relative;height:230px;background:var(--g);overflow:hidden}
+.jr-pic img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.jr-card:hover .jr-pic img{transform:scale(1.1)}
+.jr-pic i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:5rem}
+.jr-tag{position:absolute;left:14px;top:14px;background:rgba(77,49,96,.88);color:#fff;font-size:.74rem;padding:5px 11px;border-radius:999px}
+.jr-body{display:flex;flex-direction:column;gap:8px;padding:22px;flex:1}
+.jr-meta{font-size:.82rem;color:#6b6475;font-style:italic}
+.jr-body h3{margin:0;color:var(--jd);line-height:1.15}
+.jr-body p{margin:0;color:#4b4455}
+.jr-fact{margin-top:auto;padding:10px 12px;border-radius:12px;background:var(--js);font-size:.84rem;color:var(--jd);max-height:0;opacity:0;overflow:hidden;transition:.4s;padding-block:0}
+.jr-card:hover .jr-fact,.jr-card:focus-within .jr-fact{max-height:120px;opacity:1;padding-block:10px}
+@media(hover:none){.jr-fact{max-height:none;opacity:1;padding-block:10px}}
+.jr-more{margin-top:6px;border:0;background:none;color:var(--jp);font:inherit;font-weight:700;cursor:pointer;padding:0;text-align:left}
+.jr-more i{transition:.3s}.jr-card:hover .jr-more i{transform:translateX(6px)}
+.jr-in{opacity:0;transform:translateY(50px) scale(.96)}
+.jr-in.show{opacity:1;transform:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+/* reader */
+.jr-scrim{position:fixed;inset:0;background:rgba(30,16,40,.6);backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:.4s;z-index:9000}
+.jr-scrim.open{opacity:1;pointer-events:auto}
+.jr-read{position:fixed;inset:0 0 0 auto;width:min(760px,100%);background:#fff;z-index:9001;transform:translateX(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.jr-read.open{transform:none}
+.jr-rbar{height:4px;background:#eee;flex:none}.jr-rbar b{display:block;height:100%;width:0;background:var(--jp)}
+.jr-scroll{flex:1;overflow:auto}
+.jr-hero{position:relative;height:300px;background:var(--g) center/cover;color:#fff}
+.jr-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(45,20,60,.9))}
+.jr-hero div{position:absolute;left:34px;right:34px;bottom:24px;z-index:2}
+.jr-hero h2{color:#fff;font-size:2.3rem;line-height:1.08;margin:6px 0}
+.jr-hero small{opacity:.9;font-style:italic}
+.jr-x{position:absolute;top:16px;right:16px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--jd);cursor:pointer;transition:.3s}
+.jr-x:hover{background:var(--jp);color:#fff;transform:rotate(90deg)}
+.jr-art{padding:30px 34px 20px;max-width:680px;margin:auto}
+.jr-art .lead{font-size:1.28rem;line-height:1.55;color:var(--jd);font-style:italic;margin:0 0 22px}
+.jr-art h4{margin:28px 0 8px;font-size:1.25rem;color:var(--jd)}
+.jr-art p{line-height:1.8;margin:0 0 12px;font-size:1.04rem}
+.jr-note{margin:26px 0;padding:18px 20px;border-radius:18px;background:var(--js);border-left:4px solid var(--jp)}
+.jr-note b{display:block;margin-bottom:4px;color:var(--jp)}
+.jr-foot{flex:none;display:flex;gap:10px;align-items:center;padding:14px 26px 18px;border-top:1px solid #eee}
+.jr-foot .btn{flex:1;justify-content:center;text-align:center}
+.jr-circ{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--jp);background:#fff;color:var(--jp);cursor:pointer;flex:none;transition:.25s}
+.jr-circ:hover{background:var(--jp);color:#fff}
+.jr-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--jd);color:#fff;padding:11px 20px;border-radius:999px;opacity:0;transition:.4s;z-index:9999;pointer-events:none}
+.jr-toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.jr-orb,.jr-ticker div{animation:none}.jr-in{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&amp;family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap"><link rel="stylesheet" href="assets/css/enhance.css"></head><body><a class="skip-link" href="#main">Skip to main content</a>
+<div class="jr-pg" id="jrPg"></div>
+<header class="navbar"><div class="container nav-inner">
+	<a class="brand" href="index.html"><img src="assets/images/logo.png" alt="JUWAM"></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About Us</a></li>
+<li class="nav-dropdown"><button class="nav-dropdown-toggle">Our Services <i class="fa-solid fa-chevron-down"></i></button><div class="dropdown-menu" role="menu"><a href="services.html#packages" role="menuitem"><span class="dd-ic"><i class="fa-solid fa-suitcase-rolling"></i></span><span class="dd-tx"><b>Holiday &amp; Tour Packages</b><small>Curated getaways, ready to book</small></span></a><a href="services.html#hotels" role="menuitem"><span class="dd-ic"><i class="fa-solid fa-hotel"></i></span><span class="dd-tx"><b>Hotels &amp; Accommodation Booking</b><small>Lodges, resorts and city stays</small></span></a><a href="services.html#flights" role="menuitem"><span class="dd-ic"><i class="fa-solid fa-plane-departure"></i></span><span class="dd-tx"><b>Flight Booking Assistance</b><small>Fares and routes, sorted for you</small></span></a><a href="services.html#transfers" role="menuitem"><span class="dd-ic"><i class="fa-solid fa-van-shuttle"></i></span><span class="dd-tx"><b>Airport Transfers</b><small>Smooth pick-ups, on time</small></span></a><a href="services.html#safaris" role="menuitem"><span class="dd-ic"><i class="fa-solid fa-binoculars"></i></span><span class="dd-tx"><b>Safaris</b><small>Big Five and beyond</small></span></a><a href="services.html#excursions" role="menuitem"><span class="dd-ic"><i class="fa-solid fa-mountain-sun"></i></span><span class="dd-tx"><b>Excursions</b><small>Day trips and local experiences</small></span></a><a class="dd-all" href="services.html" role="menuitem">View all services <i class="fa-solid fa-arrow-right"></i></a></div></li>
+<li><a href="destinations.html">Destinations</a></li>
+<li><a href="packages.html">Our Packages</a></li>
+<li><a href="journal.html">Travel Journal</a></li><li><a href="contact.html">Contact</a></li>
+<li class="nav-search-item"><form class="nav-search" role="search" aria-label="Search this website"><label class="sr-only" for="siteSearchInput">Search this website</label><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="siteSearchInput" type="search" placeholder="Search this website…" autocomplete="off" aria-label="Search keywords"><div class="search-results" id="siteSearchResults" role="listbox" aria-label="Search results" hidden></div></form></li><li><a class="btn btn-primary" href="#" data-modal="booking">Plan your trip</a></li></ul></div></header>
+<main id="main">
+<section class="page-hero"><span class="jr-orb"></span><div class="container" id="jrHero"><span class="eyebrow">Notes from the road</span><h1>Stories worth<br>travelling for.</h1><p>Field notes, honest tips and small discoveries from East Africa and beyond. Open any story to read it in full.</p></div><div class="jr-ticker" aria-hidden="true"><div id="jrTick"></div></div></section>
+<section class="section soft-section"><div class="container">
+<div class="jr-chips" id="jrChips" aria-label="Filter stories"></div>
+<div id="jrGrid"></div>
+</div></section>
+<section class="section"><div class="container" style="text-align:center"><span class="eyebrow">Story caught your eye?</span><h2 class="section-title">Let’s turn it into <em>your trip.</em></h2><p class="muted">Tell us which story you loved and we’ll shape a journey around it, to fit your dates and budget.</p><a href="#" data-modal="booking" class="btn btn-primary">Plan your trip<i class="fa-solid fa-arrow-right"></i></a></div></section>
+</main>
+<footer class="footer jf" id="footer"><div class="jf-sky" aria-hidden="true"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0 130V70C120 20 240 20 360 52s240 62 360 34 240-78 360-70 240 44 360 18V130z" fill="#2c1a39"/><path d="M0 130V96C140 66 260 70 380 88s260 22 380-4 240-50 360-40 220 24 320 8V130z" fill="#1c1126" opacity=".55"/></svg></div>
+<div class="jf-deco" aria-hidden="true"><span class="jf-mark">JUWAM</span><svg class="jf-compass" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="70" stroke-dasharray="3 6"/><path d="M100 8v184M8 100h184" /><path d="M100 30l12 58 58 12-58 12-12 58-12-58-58-12 58-12z" fill="#fff" fill-opacity=".4"/></svg></div>
+<div class="container">
+<div class="jf-cta"><div><h3>Your next adventure is one message away.</h3><p>Tell us where your heart wants to go and we will handle the rest.</p></div><div class="jf-cta-actions"><a class="jf-btn gold" href="#" data-modal="booking"><i class="fa-solid fa-compass"></i> Plan your trip</a><a class="jf-btn ghost" href="https://wa.me/254700000000" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a></div></div>
+<div class="footer-grid">
+<div class="jf-brand"><a class="jf-logo" href="index.html" aria-label="JUWAM home"><img src="assets/images/logo.png" alt="JUWAM International Tours &amp; Travel"></a>
+<p>Seamless, memorable and personalised travel experiences across Kenya and beyond.</p>
+<ul class="jf-contact"><li><i class="fa-solid fa-envelope"></i><a href="mailto:infor@juwamtours.co.ke">infor@juwamtours.co.ke</a></li><li><i class="fa-solid fa-phone"></i><a href="tel:+254 112913378">+254 112913378</a></li><li><i class="fa-solid fa-location-dot"></i><span>Nairobi, Kenya</span></li></ul>
+<div class="socials"><a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a><a href="https://wa.me/254700000000" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></div></div>
+<div><h4>Quick Links</h4><ul class="footer-links"><li><a href="destinations.html">Destinations</a></li><li><a href="packages.html">Our Packages</a></li><li><a href="journal.html">JUWAM Travel Journal</a></li><li><a href="contact.html">Our Contacts</a></li></ul></div>
+<div><h4>Explore Our Services</h4><ul class="footer-links"><li><a href="services.html#packages">Holiday &amp; Tour Packages</a></li><li><a href="services.html#hotels">Hotels &amp; Accommodation Booking</a></li><li><a href="services.html#flights">Flight Booking Assistance</a></li><li><a href="services.html#transfers">Airport Transfers</a></li><li><a href="services.html#safaris">Excursions &amp; Safaris</a></li></ul></div>
+<div class="footer-news"><h4>Let Your Next Adventure Find You</h4><p>Get inspiring travel ideas, expert tips, exclusive offers, and holiday inspiration delivered straight to your inbox. Your next unforgettable journey could start here.</p><form class="newsletter-form" id="newsletterForm" novalidate><input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required><button type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button></form><div class="jf-msg" role="status" aria-live="polite"></div><p class="jf-note">By subscribing you agree to our <a href="privacy.html">Privacy Notice</a>. Unsubscribe any time.</p></div>
+</div>
+<nav class="jf-legal" aria-label="Legal"><a href="privacy.html"><i class="fa-solid fa-shield-halved"></i>Privacy Notice</a><a href="terms.html"><i class="fa-solid fa-file-signature"></i>Terms &amp; Conditions</a><a href="cancellation.html"><i class="fa-solid fa-rotate-left"></i>Cancellation Policy</a><a href="cookies.html"><i class="fa-solid fa-cookie-bite"></i>Cookie Policy</a><a href="disclaimer.html"><i class="fa-solid fa-circle-info"></i>Disclaimer</a><a href="accessibility.html"><i class="fa-solid fa-universal-access"></i>Accessibility</a><a href="copyright.html"><i class="fa-solid fa-copyright"></i>Copyright</a><a href="sitemap.html"><i class="fa-solid fa-sitemap"></i>Sitemap</a><button type="button" data-cookie-settings><i class="fa-solid fa-sliders"></i>Cookie settings</button></nav>
+<div class="copyright"><span>© <span data-year></span> JUWAM International Tours &amp; Travel. All rights reserved.</span><span>Designed by @kanyora_</span></div>
+</div></footer>
+<div class="modal-backdrop" id="siteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal">
+<div class="modal-head"><div><span class="eyebrow" id="modalEyebrow"></span><h2 id="modalTitle">Let’s plan your trip.</h2><p id="modalDesc"></p></div><button class="modal-close" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+<form class="modal-content" id="modalForm"><div class="form-grid" id="modalFields"></div><button class="btn btn-primary" type="submit" style="width:100%;margin-top:18px">Send enquiry</button><p class="modal-note">We will reply to your email as soon as we can.</p></form>
+<div class="modal-success" id="modalSuccess"><i class="fa-regular fa-circle-check"></i><h3>Thank you — let’s make it happen!</h3><p>Your enquiry has been received. Our team will be in touch shortly.</p><button type="button" class="btn btn-primary" id="modalDone">Lovely, thank you</button></div>
+</div></div>
+
+<div class="jr-scrim" id="jrScrim"></div>
+<aside class="jr-read" id="jrRead" role="dialog" aria-modal="true" aria-labelledby="jrTitle" aria-hidden="true">
+	<div class="jr-rbar"><b id="jrBar"></b></div>
+	<div class="jr-scroll" id="jrScroll"><div class="jr-hero" id="jrH"><button class="jr-x" id="jrX" aria-label="Close story"><i class="fa-solid fa-xmark"></i></button><div><small id="jrSub"></small><h2 id="jrTitle"></h2></div></div><article class="jr-art" id="jrArt"></article></div>
+	<div class="jr-foot"><button class="jr-circ" id="jrPrev" aria-label="Previous story"><i class="fa-solid fa-arrow-left"></i></button><button class="jr-circ" id="jrCopy" aria-label="Copy link to this story"><i class="fa-solid fa-link"></i></button><a href="#" class="btn btn-primary" id="jrPlan" data-modal="booking">Plan a trip like this</a><button class="jr-circ" id="jrNext" aria-label="Next story"><i class="fa-solid fa-arrow-right"></i></button></div>
+</aside>
+<div class="jr-toast" id="jrToast"></div>
+<script src="assets/js/app.js"></script><script src="assets/js/cms.js"></script><script src="assets/js/search-index.js"></script><script src="assets/js/search.js"></script><script src="assets/js/forms.js"></script><script src="assets/js/enhance.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},U='https://images.unsplash.com/',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* title, category, minutes, photo id, emoji, gradient, summary, did-you-know, lead, sections[[heading,text]], tip, destination */
+var A=[
+['The magic of an African safari','Safari notes',6,'photo-1516026672322-bc52d61a55d5','🦁','#c9822b,#47285F','What to expect on your first adventure, from early starts to the thrill of spotting wildlife.','Most big cats sleep through the heat. The best sightings tend to come at dawn and dusk.','Nobody warns you that a safari is mostly about patience, and that the waiting is the best part.',[['Why the alarm goes off in the dark','Animals are most active in the cool hours, so game drives start around sunrise and again late afternoon. Midday is for shade, lunch and a long rest at camp. Take the early start; a lion yawning in golden light is worth the lost sleep.'],['Learn to look like your guide','Guides spot a leopard by the flick of a tail or a patch of grass moving against the wind. Ask what they are noticing. Within a day you will be spotting ears, tracks and birds that mean “something is nearby”.'],['The Big Five and the small joys','Lion, leopard, elephant, rhino and buffalo make the famous list, but dung beetles, hornbills and a dozen kinds of antelope are what you end up talking about at dinner. Bring binoculars and let the small things in.']],'Pack binoculars you can share, a warm layer for dawn and a fully charged camera. Ask your guide about the best seat for photos.','Maasai Mara'],
+['Find your rhythm on the coast','Slow travel',4,'photo-1507525428034-b723cf961d3e','🏖️','#1fa5b8,#47285F','Trade the rush for sea air, slow mornings and a softer kind of holiday.','Kenya’s south coast has a barrier reef just offshore, so the water is often calm even when the ocean is not.','On the Kenyan coast, the tide sets the schedule and nobody is in a hurry to argue.',[['Read the tide, not the clock','At low tide the reef reveals rock pools full of starfish and small fish, while high tide is the time to swim. Ask your hotel for the tide table and plan around it.'],['A day with nothing in it','Start with coffee on the sand, wander to a local stall for mangoes or coconut, nap in the shade and swim when the sun softens. Add one outing, such as a dhow trip or snorkelling, and leave the rest alone.'],['Bring the local touch home','Look for hand-dyed kanga cloth, carved wood and coconut oil soaps from local makers. They pack small and remind you of the sea long after the sunburn fades.']],'The coast is hot and humid. Pack linen, reef-safe sunscreen and a wide hat, and drink plenty of water.','Diani Beach'],
+['Pack light, dream big','Travel tips',5,'photo-1500530855697-b586d89ba3ee','🎒','#5a8f7b,#301A44','Simple packing ideas that leave more room for the things you’ll bring home.','Kenya banned single-use plastic carrier bags in 2017, so leave them at home and bring a reusable bag.','The best-travelled people we know all say the same thing: you will use a third of what you pack.',[['Soft bags beat suitcases','Small safari planes have tight luggage limits and little space, so soft duffel bags are far easier to load. Ask your operator for the exact weight allowance before you pack.'],['Think in layers','Savannah mornings are cool and afternoons hot. Neutral shirts, a light fleece, a rain shell and a hat cover almost every day. Dull greens, khaki and tan blend in; skip bright white and loud prints.'],['Leave room for the souvenirs','Pack a spare folded bag, then fill it with beadwork, coffee, tea or spices. Take photos of your favourite makers so you can find them again.']],'Pack a power bank, a small first-aid kit, insect repellent and any medication in your hand luggage. Check current entry requirements before you fly.','Nairobi'],
+['How to be a thoughtful safari traveller','Wildlife',7,'photo-1549366021-9f761d450615','🐘','#b5532f,#47285F','Small choices can help make wildlife encounters more respectful and rewarding.','Several Mara conservancies limit the number of vehicles at a sighting so animals are not crowded.','The best wildlife moments happen when animals forget you are there.',[['Distance is a kindness','Keep your voice low, stay seated and let animals decide how close to come. Never ask a guide to chase or corner an animal for a photo. Calm animals behave more naturally and you will see more.'],['Choose where your money goes','Camps in community conservancies pay land rent to local families and often employ local guides. Ask how a camp supports conservation, schools or wildlife monitoring.'],['Leave only tracks','Take every piece of rubbish with you, never feed animals and buy crafts directly from the people who made them. These small habits keep a place wild for the next visitor.']],'Ask your operator whether they work with a conservancy or community-owned camp. It often means fewer vehicles and a quieter experience.','Maasai Mara'],
+['A slower side of Zanzibar','Island life',5,'photo-1540541338287-41700207dee6','🌴','#1fb5c8,#47285F','Discover the pleasures of island time, local flavours and coastal culture.','Stone Town was inscribed as a UNESCO World Heritage Site in 2000.','Zanzibar rewards those who get lost on purpose.',[['Lose the map in Stone Town','Carved wooden doors, narrow lanes and centuries of Arab, Indian and African influence fill the old town. Wander at dawn when the streets are quiet, then follow the smell of coffee and spices.'],['Eat where the island eats','In the evening, the Forodhani waterfront food market fills with grills, fresh seafood and sugarcane juice. Try Zanzibar mix, a tangy street soup, and finish with a cardamom coffee.'],['Beaches and a bit of wild','Nungwi and Kendwa have sunset swims, while Paje is a kitesurfing favourite. Add a visit to Jozani forest for the rare red colobus monkeys, found only on the island.']],'Zanzibar is a short flight from Nairobi. Dress modestly in Stone Town and ask before photographing people.','Zanzibar'],
+['Making room for mountain air','Adventure',5,'photo-1464822759023-fed622ff2c3b','🏔️','#5a8f7b,#301A44','How to prepare for a refreshing highland escape and enjoy the journey at your pace.','Mount Kenya is Africa’s second-highest mountain, and its glaciers are shrinking.','You do not need to summit anything to feel the mountain change you.',[['Pick your route and your pace','Point Lenana, at roughly 4,985 metres, is the trekkers’ summit; the higher peaks need technical climbing. Sirimon, Naro Moru and Chogoria are the popular routes. Most treks take four to five days, which allows time to acclimatise.'],['Not a trekker? Still go','Highland lodges around Nanyuki and Laikipia offer misty walks, birdwatching, horse riding and fireplaces at night. The air is cool, the food is fresh and the views of the peaks are lovely.'],['What to pack','Warm layers, waterproofs, sturdy boots broken in beforehand and a head torch. Nights are cold and the weather changes fast, so a good guide matters.']],'Go slowly, drink water and tell your guide at once if you feel unwell. Altitude affects everyone differently.','Mount Kenya'],
+['Chasing the Great Migration','Wildlife',8,'photo-1516426122078-c23e76319801','🦓','#d68a2e,#47285F','When and where to see over a million wildebeest on the move, and why timing is never guaranteed.','The herds move in a rough circle through the Serengeti and the Mara, following the rains and fresh grass.','The Great Migration is not an event on a calendar; it is a living, shifting river of animals.',[['The yearly circle','Calving takes place on the southern Serengeti plains from about January to March. The herds then move north and west, reaching the Mara River in the north around July to October. Crossings are dramatic, but they depend on rain and the herds’ mood.'],['Where to stay','Mobile tented camps follow the herds in Tanzania, while Kenya’s Mara conservancies offer fewer vehicles and good river access. Book early for the peak months.'],['Do not just wait at the river','Even without a crossing, you will see enormous herds, hunting lions, zebras, giraffes and a vast sky. Give yourself at least four days so that you are not relying on a single moment.']],'Treat crossings as a bonus. Plan for a few days in the area, and ask your guide about where the herds were this week.','Serengeti'],
+['A taste of the Swahili coast','Food & culture',5,'','🍤','#D4A020,#47285F','Coconut, cardamom and charcoal smoke: what to eat from Mombasa to Lamu and Zanzibar.','Mahamri is a lightly sweet, cardamom-scented coconut doughnut, often eaten at breakfast.','Swahili food tells the story of the Indian Ocean: spices, traders and generations of cooks.',[['Start with mahamri','Order mahamri with a bowl of beans in coconut sauce or sweet milky tea. It is a breakfast that fuels a day on the beach.'],['Pilau, biryani and fish in coconut','Spiced rice cooked with meat or vegetables is a coastal staple, and samaki wa kupaka is fish grilled and finished in a tangy coconut sauce. Pair either with fresh kachumbari.'],['Street snacks and strong coffee','Try viazi karai (spiced fried potatoes), cassava chips with chilli and the bitter, aromatic kahawa chungu served in tiny cups in old towns like Mombasa and Lamu.']],'Eat where it is busy with locals, and always ask about spice levels. Many places will happily adjust them.','Lamu Island'],
+['Nairobi in 24 hours','City guide',5,'','🦒','#6aa84f,#301A44','Giraffes, elephants and nyama choma: how to see the best of the capital in a single day.','Nairobi National Park sits right beside the city, so you can watch lions with skyscrapers on the horizon.','Few capital cities let you feed a giraffe before lunch and watch a lion by sunset.',[['Morning with wildlife','Start early at Nairobi National Park for a game drive, then visit the Giraffe Centre in Karen. The David Sheldrick Wildlife Trust opens to visitors only for a short window each day, so check the hours and book ahead.'],['Lunch and a little green','Walk the shady trails of Karura Forest, browse the craft stalls in Karen and have lunch at one of the leafy cafés nearby. Try a classic nyama choma with ugali and kachumbari.'],['Evening in the city','Head into town for art galleries, live music and rooftop views. Traffic is heavy at rush hour, so plan your routes and allow extra time.']],'Nairobi is an ideal start or end to a safari. Ask us to add a night or two on either side of your trip.','Nairobi']
+];
+var cats=['All'].concat(A.map(function(a){return a[1]}).filter(function(c,i,s){return s.indexOf(c)===i})),cur=-1,filt='All',tt;
+var grid=$('#jrGrid'),cs=A.map(function(a,i){var p=a[3]?'<img src="'+U+a[3]+'?w=1000&q=85" alt="'+a[0]+'" loading="lazy" onerror="this.remove()">':'<i aria-hidden="true">'+a[4]+'</i>';
+ return '<article class="jr-card jr-in'+(i===0?' feat':'')+'" data-i="'+i+'" data-cat="'+a[1]+'" tabindex="0" role="link" aria-label="Read: '+a[0]+'" style="--g:linear-gradient(135deg,'+a[5].split(',')[0]+','+a[5].split(',')[1]+')"><div class="jr-pic">'+p+'<span class="jr-tag">'+a[1]+'</span></div><div class="jr-body"><div class="jr-meta">'+a[2]+' min read</div><h3>'+a[0]+'</h3><p>'+a[6]+'</p><div class="jr-fact"><b>Did you know?</b> '+a[7]+'</div><button class="jr-more" type="button" data-article="'+a[0]+'">Read the full story <i class="fa-solid fa-arrow-right"></i></button></div></article>'}).join('');
+grid.innerHTML=cs;cs=[].slice.call(grid.children);
+$('#jrChips').innerHTML=cats.map(function(c,i){return '<button class="jr-chip'+(i?'':' on')+'" data-c="'+c+'">'+c+'</button>'}).join('');
+$('#jrChips').addEventListener('click',function(e){var b=e.target.closest('.jr-chip');if(!b)return;filt=b.dataset.c;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});var n=0;cs.forEach(function(c){var s=filt==='All'||c.dataset.cat===filt;c.hidden=!s;c.classList.toggle('feat',s&&n===0);if(s){c.classList.remove('show');void c.offsetWidth;c.classList.add('show');n++}})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e,k){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('show')},k*90);io.unobserve(e.target)}})},{threshold:.12});cs.forEach(function(c){io.observe(c)});
+var t='';A.concat(A).forEach(function(a){t+='<span>'+a[0]+' ✦ </span>'});$('#jrTick').innerHTML=t;
+/* progress + parallax */
+var pg=$('#jrPg'),h=$('#jrHero');
+addEventListener('scroll',function(){var d=document.documentElement;pg.style.transform='scaleX('+d.scrollTop/(d.scrollHeight-d.clientHeight||1)+')';if(!reduce&&d.scrollTop<700){h.style.transform='translateY('+d.scrollTop*.18+'px)';h.style.opacity=1-d.scrollTop/800}},{passive:true});
+/* reader */
+var rd=$('#jrRead'),sc=$('#jrScrim'),sv=$('#jrScroll');
+function say(m){var e=$('#jrToast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2000)}
+function open(i,keep){var a=A[i];if(!a)return;cur=i;var g=a[5].split(',');
+ $('#jrH').style.cssText='--g:linear-gradient(135deg,'+g[0]+','+g[1]+')'+(a[3]?';background-image:url("'+U+a[3]+'?w=1400&q=85")':'');
+ $('#jrSub').textContent=a[1]+' · '+a[2]+' min read';$('#jrTitle').textContent=a[0];
+ $('#jrArt').innerHTML='<p class="lead">'+a[8]+'</p>'+a[9].map(function(s){return '<h4>'+s[0]+'</h4><p>'+s[1]+'</p>'}).join('')+'<div class="jr-note"><b>Traveller’s tip</b>'+a[10]+'</div>';
+ $('#jrPlan').dataset.destination=a[11];sv.scrollTop=0;$('#jrBar').style.width='0';
+ rd.classList.add('open');sc.classList.add('open');rd.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ if(!keep&&history.replaceState)history.replaceState(null,'','#story-'+(i+1));$('#jrX').focus()}
+function close(){rd.classList.remove('open');sc.classList.remove('open');rd.setAttribute('aria-hidden','true');document.body.style.overflow='';if(history.replaceState)history.replaceState(null,'',location.pathname)}
+function step(k){open((cur+k+A.length)%A.length)}
+sv.addEventListener('scroll',function(){$('#jrBar').style.width=Math.min(100,sv.scrollTop/(sv.scrollHeight-sv.clientHeight||1)*100)+'%'});
+sc.addEventListener('click',close);$('#jrX').addEventListener('click',close);
+$('#jrPrev').addEventListener('click',function(){step(-1)});$('#jrNext').addEventListener('click',function(){step(1)});
+$('#jrCopy').addEventListener('click',function(){var u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){say('Link copied')},function(){say('Copy the address bar to share this story')})});
+$('#jrPlan').addEventListener('click',function(){var d=this.dataset.destination;close();setTimeout(function(){var f=document.querySelector('#modalFields [name*=dest i],#modalFields [name*=interest i]');if(f&&!f.value)f.value=d},350)});
+addEventListener('keydown',function(e){if(!rd.classList.contains('open')){if((e.key==='Enter')&&document.activeElement.classList.contains('jr-card'))open(+document.activeElement.dataset.i);return}if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+grid.addEventListener('click',function(e){var c=e.target.closest('.jr-card');if(!c)return;e.preventDefault();e.stopPropagation();open(+c.dataset.i)},true);
+var m=/^#story-(\d+)$/.exec(location.hash);if(m)open(m[1]-1,true);
+})();
+</script></body></html>

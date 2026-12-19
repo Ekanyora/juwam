@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7B4EA0"><title>JUWAM | International Tours & Travel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/whatsapp.js" defer></script>
+<style>
+:root{--dx:#7B4EA0;--dx-deep:#47285F;--dx-soft:#f3ecf7;--dx-glow:rgba(118,81,139,.4)}
+html{scroll-behavior:smooth}
+.dx-progress{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--dx),#e7b3ff,var(--dx));z-index:9999;pointer-events:none;transition:background .6s}
+/* hero */
+.page-hero{position:relative;overflow:hidden}
+.page-hero .container{position:relative;z-index:2}
+.dx-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;background:var(--dx);pointer-events:none;animation:dxFloat 12s ease-in-out infinite;transition:background .8s}
+.dx-orb.o1{width:340px;height:340px;right:-80px;top:-60px}
+.dx-orb.o2{width:220px;height:220px;left:8%;bottom:-70px;animation-delay:-5s;opacity:.3}
+@keyframes dxFloat{50%{transform:translate(-30px,28px) scale(1.12)}}
+.dx-marquee{position:relative;z-index:2;margin-top:42px;overflow:hidden;border-block:1px solid rgba(255,255,255,.22);padding:12px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.dx-track{display:flex;gap:38px;width:max-content;animation:dxScroll 50s linear infinite;font-style:italic;font-size:1.15rem;opacity:.9}
+.dx-track span{display:inline-flex;align-items:center;gap:38px;white-space:nowrap;cursor:pointer}
+.dx-track span:after{content:"✦";font-style:normal;font-size:.7rem;opacity:.7}
+.dx-marquee:hover .dx-track{animation-play-state:paused}
+@keyframes dxScroll{to{transform:translateX(-50%)}}
+/* mood rail */
+.dx-rail{position:sticky;top:68px;z-index:50;margin:0 -8px 26px;padding:12px 8px;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-radius:22px;box-shadow:0 14px 40px -24px var(--dx-glow)}
+.dx-rail-head{text-align:center;font-style:italic;color:#6b6475;margin-bottom:8px}
+.dx-vibes{display:flex;gap:9px;overflow-x:auto;padding:4px 6px 8px;scrollbar-width:none;justify-content:center;flex-wrap:wrap}
+.dx-vibe{border:1.5px solid var(--dx);color:var(--dx);background:#fff;border-radius:999px;padding:9px 17px;cursor:pointer;font:inherit;font-size:.92rem;transition:.3s;white-space:nowrap}
+.dx-vibe:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.dx-vibe.on{background:var(--dx);color:#fff;box-shadow:0 10px 22px -8px var(--dx-glow);transform:scale(1.06)}
+.dx-vibe.surprise{border-style:dashed}
+.dx-mood{text-align:center;min-height:1.6em;margin:6px 0 0;color:var(--dx-deep);font-weight:600}
+body.mood .dest-tabs-wrap{display:none}
+/* cards */
+#destGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));grid-auto-flow:dense;gap:20px}
+#destGrid.is-leaving{opacity:0;transform:scale(.98);transition:.2s}
+#destGrid .image-card{position:relative;overflow:hidden;display:block;min-height:390px;border-radius:26px;color:#fff;background:var(--g,linear-gradient(135deg,#7B4EA0,#301A44));transform-style:preserve-3d;will-change:transform;transition:transform .25s,opacity .5s,box-shadow .3s}
+#destGrid .image-card.wide{grid-column:span 2}
+@media(max-width:640px){#destGrid .image-card.wide{grid-column:auto}}
+#destGrid .image-card[hidden]{display:none}
+#destGrid .image-card:hover{box-shadow:0 30px 60px -28px var(--dx-glow)}
+#destGrid .image-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+#destGrid .image-card:hover img{transform:scale(1.1)}
+.dx-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:6rem;opacity:.9;transition:transform .9s}
+.image-card:hover .dx-ph{transform:scale(1.25) rotate(-6deg)}
+#destGrid .image-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(30,12,42,.88));pointer-events:none}
+#destGrid .image-card-info{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:22px 22px 24px;background:none}
+#destGrid .image-card-info span{font-size:.8rem;opacity:.85;font-style:italic}
+#destGrid .image-card-info h3{margin:2px 0 6px;font-size:1.7rem;color:#fff;line-height:1.05}
+#destGrid .image-card-info p{margin:0;font-size:.92rem;color:#f1e6f7;max-width:34ch;transition:.4s}
+.dx-in{opacity:0;transform:translateY(60px) rotate(1.5deg) scale(.95)}
+.dx-in.show{opacity:1;transform:none;transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.dx-pop{animation:dxCard .6s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes dxCard{from{opacity:0;transform:translateY(40px) scale(.85) rotate(-3deg)}}
+.dx-glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.3),transparent 55%);opacity:0;transition:.3s;z-index:2}
+.image-card:hover .dx-glare{opacity:1}
+.dx-heart{position:absolute;top:14px;right:14px;z-index:4;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.88);color:var(--dx);display:grid;place-items:center;transition:.25s}
+.dx-heart:hover{transform:scale(1.15)}
+.dx-heart.on{background:var(--dx);color:#fff;animation:dxHeart .45s}
+@keyframes dxHeart{40%{transform:scale(1.4) rotate(-12deg)}}
+.dx-badge{position:absolute;top:14px;left:14px;z-index:4;background:rgba(77,49,96,.85);color:#fff;font-size:.74rem;padding:6px 11px;border-radius:999px}
+.dx-read{position:absolute;right:16px;bottom:18px;z-index:4;border:0;cursor:pointer;background:#fff;color:var(--dx);font:inherit;font-weight:600;font-size:.82rem;padding:8px 14px;border-radius:999px;transform:translateY(14px);opacity:0;transition:.35s}
+.image-card:hover .dx-read,.image-card:focus-within .dx-read{transform:none;opacity:1}
+@media(hover:none){.dx-read{transform:none;opacity:1}}
+.dx-empty{grid-column:1/-1;text-align:center;padding:40px;color:#6b6475;font-style:italic}
+/* drawer */
+.dx-scrim{position:fixed;inset:0;background:rgba(30,16,40,.55);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.4s;z-index:9000}
+.dx-scrim.open{opacity:1;pointer-events:auto}
+.dx-drawer{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:#fff;z-index:9001;transform:translateX(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.dx-drawer.open{transform:none}
+.dx-d-hero{position:relative;height:260px;flex:none;background:var(--g,#47285F) center/cover}
+.dx-d-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(60,30,80,.85))}
+.dx-d-hero div{position:absolute;left:26px;right:26px;bottom:20px;color:#fff;z-index:2}
+.dx-d-hero h3{font-size:2.3rem;margin:2px 0 0;color:#fff;line-height:1.05}
+.dx-x{position:absolute;top:16px;right:16px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--dx-deep);cursor:pointer;transition:.3s}
+.dx-x:hover{background:var(--dx);color:#fff;transform:rotate(90deg)}
+.dx-d-body{flex:1;overflow:auto;padding:24px 26px 12px}
+.dx-d-body>*{animation:dxUp .6s both}
+.dx-d-body>*:nth-child(2){animation-delay:.07s}.dx-d-body>*:nth-child(3){animation-delay:.14s}.dx-d-body>*:nth-child(4){animation-delay:.21s}
+@keyframes dxUp{from{opacity:0;transform:translateY(18px)}}
+.dx-quote{font-size:1.18rem;font-style:italic;color:var(--dx-deep);border-left:3px solid var(--dx);padding-left:14px;margin:0 0 14px}
+.dx-d-body p{line-height:1.7}
+.dx-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.dx-fact{background:var(--dx-soft);border-radius:14px;padding:12px;text-align:center}
+.dx-fact i{color:var(--dx);display:block;margin-bottom:4px}
+.dx-fact b{display:block;font-size:.82rem}.dx-fact small{color:#6b6475;font-size:.72rem}
+.dx-d-body h4{margin:22px 0 10px;color:var(--dx-deep)}
+.dx-months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.dx-months span{text-align:center;font-size:.7rem;padding:14px 0 6px;border-radius:8px;background:#f1eef4;color:#8a8393;position:relative}
+.dx-months span.best{background:var(--dx);color:#fff;font-weight:700}
+.dx-months span.best:before{content:"★";position:absolute;top:3px;left:0;right:0;font-size:.55rem}
+.dx-list{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.dx-list li{display:flex;gap:12px;padding:11px 13px;border-radius:12px;background:#faf7fc;border:1px solid #eadff1;transition:.25s}
+.dx-list li:hover{transform:translateX(6px);border-color:var(--dx)}
+.dx-list i{color:var(--dx);margin-top:3px}
+.dx-d-foot{flex:none;display:flex;gap:10px;padding:14px 26px 18px;border-top:1px solid #eee;background:#fff;align-items:center}
+.dx-d-foot .btn{flex:1;justify-content:center;text-align:center}
+.dx-circ{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--dx);background:#fff;color:var(--dx);cursor:pointer;flex:none;transition:.25s}
+.dx-circ:hover,.dx-circ.on{background:var(--dx);color:#fff}
+/* wishlist */
+.dx-wish-btn{position:fixed;left:18px;bottom:18px;z-index:8000;border:0;cursor:pointer;background:var(--dx);color:#fff;border-radius:999px;padding:13px 18px;font:inherit;font-weight:600;display:flex;gap:9px;align-items:center;box-shadow:0 14px 30px -10px var(--dx-glow);transition:.3s}
+.dx-wish-btn:hover{transform:translateY(-3px)}
+.dx-wish-btn b{background:#fff;color:var(--dx);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.8rem}
+.dx-wish{position:fixed;left:18px;bottom:76px;width:min(340px,calc(100% - 36px));background:#fff;border-radius:20px;padding:18px;z-index:8000;box-shadow:0 30px 70px -20px rgba(60,30,80,.5);transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:.35s;transform-origin:0 100%}
+.dx-wish.open{transform:none;opacity:1;pointer-events:auto}
+.dx-wish h4{margin:0 0 10px;color:var(--dx-deep)}
+.dx-wish ul{list-style:none;margin:0 0 12px;padding:0;max-height:220px;overflow:auto}
+.dx-wish li{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px}
+.dx-wish li:hover{background:var(--dx-soft)}
+.dx-wish li button{border:0;background:none;color:var(--dx);cursor:pointer}
+.dx-wish li a{color:inherit;font-weight:600}
+.dx-wish .empty{color:#6b6475;font-style:italic}
+.dx-wish .btn{width:100%;justify-content:center}
+.dx-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--dx-deep);color:#fff;padding:11px 20px;border-radius:999px;opacity:0;transition:.4s;z-index:9999;pointer-events:none}
+.dx-toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.dx-orb,.dx-track,.dx-pop{animation:none}.dx-in{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&amp;family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap"><link rel="stylesheet" href="assets/css/enhance.css"></head><body><a class="skip-link" href="#main">Skip to main content</a>
+<div class="dx-progress" id="dxProgress"></div>
+<header class="navbar"><div class="container nav-inner">
+	<a class="brand" href="index.html"><img src="assets/images/logo.png" alt="JUWAM"></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About Us</a></li>
+<li class="nav-dropdown"><button class="nav-dropdown-toggle">Our Services <i class="fa-solid fa-chevron-down"></i></button><div class="dropdown-menu" role="menu"><a href="services.html#packages" role="menuitem"><span class="dd-ic"><i class="fa-solid fa-suitcase-rolling"></i></span><span class="dd-tx"><b>Holiday &amp; Tour Packages</b><small>Curated getaways, ready to book</small></span></a><a href="services.html#hotels" role="menuitem"><span class="dd-ic"><i class="fa-solid fa-hotel"></i></span><span class="dd-tx"><b>Hotels &amp; Accommodation Booking</b><small>Lodges, resorts and city stays</small></span></a><a href="services.html#flights" role="menuitem"><span class="dd-ic"><i class="fa-solid fa-plane-departure"></i></span><span class="dd-tx"><b>Flight Booking Assistance</b><small>Fares and routes, sorted for you</small></span></a><a href="services.html#transfers" role="menuitem"><span class="dd-ic"><i class="fa-solid fa-van-shuttle"></i></span><span class="dd-tx"><b>Airport Transfers</b><small>Smooth pick-ups, on time</small></span></a><a href="services.html#safaris" role="menuitem"><span class="dd-ic"><i class="fa-solid fa-binoculars"></i></span><span class="dd-tx"><b>Safaris</b><small>Big Five and beyond</small></span></a><a href="services.html#excursions" role="menuitem"><span class="dd-ic"><i class="fa-solid fa-mountain-sun"></i></span><span class="dd-tx"><b>Excursions</b><small>Day trips and local experiences</small></span></a><a class="dd-all" href="services.html" role="menuitem">View all services <i class="fa-solid fa-arrow-right"></i></a></div></li>
+<li><a href="destinations.html">Destinations</a></li>
+<li><a href="packages.html">Our Packages</a></li>
+<li><a href="journal.html">Travel Journal</a></li><li><a href="contact.html">Contact</a></li>
+<li class="nav-search-item"><form class="nav-search" role="search" aria-label="Search this website"><label class="sr-only" for="siteSearchInput">Search this website</label><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="siteSearchInput" type="search" placeholder="Search this website…" autocomplete="off" aria-label="Search keywords"><div class="search-results" id="siteSearchResults" role="listbox" aria-label="Search results" hidden></div></form></li><li><a class="btn btn-primary" href="#" data-modal="booking">Plan your trip</a></li></ul></div></header>
+<main id="main">
+<section class="page-hero"><span class="dx-orb o1"></span><span class="dx-orb o2"></span><div class="container" id="dxHeroText"><span class="eyebrow">A world of wonder</span><h1>Find the place<br>that calls to you.</h1><p>From iconic wildlife country to palm-lined shores, discover destinations made for unforgettable stories.</p></div>
+<div class="dx-marquee" aria-hidden="true"><div class="dx-track" id="dxTrack"></div></div></section>
+<section class="section soft-section"><div class="container"><div class="section-head"><span class="eyebrow">Explore East Africa and beyond</span><h2 class="section-title">Your next <em>somewhere.</em></h2><p>Pick a mood, or pick a place. Open any card for the guide, best months and a trip outline.</p></div>
+
+<div class="dx-rail"><div class="dx-rail-head">What are you in the mood for?</div>
+<div class="dx-vibes" id="dxVibes" aria-label="Pick your travel vibe">
+	<button class="dx-vibe on" data-v="all">✨ Everything</button>
+	<button class="dx-vibe" data-v="wildlife">🦁 Wildlife</button>
+	<button class="dx-vibe" data-v="beach">🏝️ Beach</button>
+	<button class="dx-vibe" data-v="adventure">🧗 Adventure</button>
+	<button class="dx-vibe" data-v="culture">🏛️ Culture</button>
+	<button class="dx-vibe" data-v="romance">💜 Romance</button>
+	<button class="dx-vibe" data-v="city">🌆 City life</button>
+	<button class="dx-vibe" data-v="food">🍜 Food</button>
+	<button class="dx-vibe surprise" data-v="surprise">🎲 Surprise me</button>
+</div><p class="dx-mood" id="dxMood" aria-live="polite"></p></div>
+
+<div class="dest-tabs-wrap">
+	<div class="dest-tabs" role="tablist" aria-label="Destination categories">
+		<span class="dest-indicator" aria-hidden="true"></span>
+		<button class="dest-tab" role="tab" id="tab-kenya" aria-controls="destGrid" aria-selected="true" data-tab="kenya"><i class="fa-solid fa-paw"></i>Kenya<span class="count"></span></button>
+		<button class="dest-tab" role="tab" id="tab-africa" aria-controls="destGrid" aria-selected="false" data-tab="africa" tabindex="-1"><i class="fa-solid fa-earth-africa"></i>Other African Countries<span class="count"></span></button>
+		<button class="dest-tab" role="tab" id="tab-international" aria-controls="destGrid" aria-selected="false" data-tab="international" tabindex="-1"><i class="fa-solid fa-plane-departure"></i>International<span class="count"></span></button>
+	</div>
+	<div class="region-chips" id="regionChips" aria-label="Filter Kenya by region">
+		<button class="region-chip active" data-region="all">All Kenya</button>
+		<button class="region-chip" data-region="rift">Rift Valley &amp; Mara</button>
+		<button class="region-chip" data-region="south">Southern Kenya</button>
+		<button class="region-chip" data-region="coast">Coast</button>
+		<button class="region-chip" data-region="highlands">Central Highlands</button>
+		<button class="region-chip" data-region="north">Northern Kenya</button>
+	</div>
+</div>
+<p class="dest-panel-note" id="destNote" aria-live="polite"></p>
+<div class="card-grid destination-grid" id="destGrid" role="tabpanel" aria-labelledby="tab-kenya"></div>
+</div></section>
+<section class="section"><div class="container" style="text-align:center"><span class="eyebrow">Not sure where to begin?</span><h2 class="section-title">Let your travel style <em>lead the way.</em></h2><p class="muted">Tell us whether you want wildlife, relaxation, culture or a little of everything. We can help narrow the choices and create a route that makes sense for your time and budget.</p><a href="#" data-modal="booking" class="btn btn-primary">Help me choose<i class="fa-solid fa-arrow-right"></i></a></div></section>
+</main>
+<footer class="footer jf" id="footer"><div class="jf-sky" aria-hidden="true"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0 130V70C120 20 240 20 360 52s240 62 360 34 240-78 360-70 240 44 360 18V130z" fill="#2c1a39"/><path d="M0 130V96C140 66 260 70 380 88s260 22 380-4 240-50 360-40 220 24 320 8V130z" fill="#1c1126" opacity=".55"/></svg></div>
+<div class="jf-deco" aria-hidden="true"><span class="jf-mark">JUWAM</span><svg class="jf-compass" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="70" stroke-dasharray="3 6"/><path d="M100 8v184M8 100h184" /><path d="M100 30l12 58 58 12-58 12-12 58-12-58-58-12 58-12z" fill="#fff" fill-opacity=".4"/></svg></div>
+<div class="container">
+<div class="jf-cta"><div><h3>Your next adventure is one message away.</h3><p>Tell us where your heart wants to go and we will handle the rest.</p></div><div class="jf-cta-actions"><a class="jf-btn gold" href="#" data-modal="booking"><i class="fa-solid fa-compass"></i> Plan your trip</a><a class="jf-btn ghost" href="https://wa.me/254700000000" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a></div></div>
+<div class="footer-grid">
+<div class="jf-brand"><a class="jf-logo" href="index.html" aria-label="JUWAM home"><img src="assets/images/logo.png" alt="JUWAM International Tours &amp; Travel"></a>
+<p>Seamless, memorable and personalised travel experiences across Kenya and beyond.</p>
+<ul class="jf-contact"><li><i class="fa-solid fa-envelope"></i><a href="mailto:infor@juwamtours.co.ke">infor@juwamtours.co.ke</a></li><li><i class="fa-solid fa-phone"></i><a href="tel:+254 112913378">+254 112913378</a></li><li><i class="fa-solid fa-location-dot"></i><span>Nairobi, Kenya</span></li></ul>
+<div class="socials"><a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a><a href="https://wa.me/254700000000" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></div></div>
+<div><h4>Quick Links</h4><ul class="footer-links"><li><a href="destinations.html">Destinations</a></li><li><a href="packages.html">Our Packages</a></li><li><a href="journal.html">JUWAM Travel Journal</a></li><li><a href="contact.html">Our Contacts</a></li></ul></div>
+<div><h4>Explore Our Services</h4><ul class="footer-links"><li><a href="services.html#packages">Holiday &amp; Tour Packages</a></li><li><a href="services.html#hotels">Hotels &amp; Accommodation Booking</a></li><li><a href="services.html#flights">Flight Booking Assistance</a></li><li><a href="services.html#transfers">Airport Transfers</a></li><li><a href="services.html#safaris">Excursions &amp; Safaris</a></li></ul></div>
+<div class="footer-news"><h4>Let Your Next Adventure Find You</h4><p>Get inspiring travel ideas, expert tips, exclusive offers, and holiday inspiration delivered straight to your inbox. Your next unforgettable journey could start here.</p><form class="newsletter-form" id="newsletterForm" novalidate><input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required><button type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button></form><div class="jf-msg" role="status" aria-live="polite"></div><p class="jf-note">By subscribing you agree to our <a href="privacy.html">Privacy Notice</a>. Unsubscribe any time.</p></div>
+</div>
+<nav class="jf-legal" aria-label="Legal"><a href="privacy.html"><i class="fa-solid fa-shield-halved"></i>Privacy Notice</a><a href="terms.html"><i class="fa-solid fa-file-signature"></i>Terms &amp; Conditions</a><a href="cancellation.html"><i class="fa-solid fa-rotate-left"></i>Cancellation Policy</a><a href="cookies.html"><i class="fa-solid fa-cookie-bite"></i>Cookie Policy</a><a href="disclaimer.html"><i class="fa-solid fa-circle-info"></i>Disclaimer</a><a href="accessibility.html"><i class="fa-solid fa-universal-access"></i>Accessibility</a><a href="copyright.html"><i class="fa-solid fa-copyright"></i>Copyright</a><a href="sitemap.html"><i class="fa-solid fa-sitemap"></i>Sitemap</a><button type="button" data-cookie-settings><i class="fa-solid fa-sliders"></i>Cookie settings</button></nav>
+<div class="copyright"><span>© <span data-year></span> JUWAM International Tours &amp; Travel. All rights reserved.</span><span>Designed by @kanyora_</span></div>
+</div></footer>
+<div class="modal-backdrop" id="siteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal">
+<div class="modal-head"><div><span class="eyebrow" id="modalEyebrow"></span><h2 id="modalTitle">Let’s plan your trip.</h2><p id="modalDesc"></p></div><button class="modal-close" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+<form class="modal-content" id="modalForm"><div class="form-grid" id="modalFields"></div><button class="btn btn-primary" type="submit" style="width:100%;margin-top:18px">Send enquiry</button><p class="modal-note">We will reply to your email as soon as we can.</p></form>
+<div class="modal-success" id="modalSuccess"><i class="fa-regular fa-circle-check"></i><h3>Thank you — let’s make it happen!</h3><p>Your enquiry has been received. Our team will be in touch shortly.</p><button type="button" class="btn btn-primary" id="modalDone">Lovely, thank you</button></div>
+</div></div>
+
+<div class="dx-scrim" id="dxScrim"></div>
+<aside class="dx-drawer" id="dxDrawer" role="dialog" aria-modal="true" aria-labelledby="dxName" aria-hidden="true">
+	<div class="dx-d-hero" id="dxHero"><button class="dx-x" id="dxClose" aria-label="Close details"><i class="fa-solid fa-xmark"></i></button><div><small id="dxSub"></small><h3 id="dxName"></h3></div></div>
+	<div class="dx-d-body" id="dxBody"></div>
+	<div class="dx-d-foot">
+		<button class="dx-circ" id="dxPrev" aria-label="Previous destination"><i class="fa-solid fa-arrow-left"></i></button>
+		<button class="dx-circ" id="dxSave" aria-label="Save to wishlist"><i class="fa-regular fa-heart"></i></button>
+		<a href="#" class="btn btn-primary" id="dxPlan" data-modal="booking">Plan this trip</a>
+		<button class="dx-circ" id="dxNext" aria-label="Next destination"><i class="fa-solid fa-arrow-right"></i></button>
+	</div>
+</aside>
+<button class="dx-wish-btn" id="dxWishBtn" aria-expanded="false"><i class="fa-solid fa-suitcase-rolling"></i>My trip wishlist <b id="dxWishCount">0</b></button>
+<div class="dx-wish" id="dxWish"><h4>Places you love</h4><ul id="dxWishList"></ul><a href="#" class="btn btn-primary" data-modal="booking" id="dxWishPlan">Plan these trips</a></div>
+<div class="dx-toast" id="dxToast"></div>
+
+<script src="assets/js/app.js"></script><script src="assets/js/cms.js"></script><script src="assets/js/search-index.js"></script><script src="assets/js/search.js"></script><script src="assets/js/forms.js"></script><script src="assets/js/enhance.js"></script>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},
+ reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,
+ M='JFMAMJJASOND'.split(''),U='https://images.unsplash.com/';
+/* Data row: name, tab, region, country, label, vibes, best months, stay, emoji, gradient, photo id (blank = emoji tile), quote, text, highlights (|) */
+var R=[
+['Maasai Mara','kenya','rift','Kenya','Wildlife','wildlife,adventure,culture','1,2,7,8,9,10','3–5 days','🦁','#c9822b,#47285F','photo-1516026672322-bc52d61a55d5','Where the Great Migration meets the Rift Valley sky.','Golden grassland where lions, cheetahs and thousands of wildebeest share the horizon. From July to October the herds thunder across the Mara River.','Migration river crossings|Sunrise balloon flight|Maasai village visit'],
+['Diani Beach','kenya','coast','Kenya','Beach','beach,romance,adventure','1,2,3,7,8,9,10,12','4–7 days','🏖️','#1fa5b8,#47285F','photo-1507525428034-b723cf961d3e','Barefoot days on a ribbon of white sand.','Palm-fringed sand and a coral reef just offshore. Easy add-ons include dolphin trips at Wasini, and it pairs well with a Tsavo safari.','Wasini dolphin and snorkel trip|Kitesurfing|Fresh seafood by the shore'],
+['Amboseli','kenya','south','Kenya','Safari','wildlife,culture','1,2,6,7,8,9,10','2–3 days','🐘','#d98c4a,#47285F','photo-1534177616072-ef7dc120449d','Elephants walking in the shadow of Kilimanjaro.','Large elephant herds and postcard views of Kilimanjaro, best in the clear early mornings.','Elephants against Kilimanjaro|Observation Hill|Maasai encounters'],
+['Mount Kenya','kenya','highlands','Kenya','Highlands','adventure,wildlife','1,2,8,9,12','3–5 days','🏔️','#5a8f7b,#301A44','photo-1464822759023-fed622ff2c3b','Africa’s second-highest peak, wrapped in forest and glacier.','A UNESCO site with moorland, alpine lakes and views from Point Lenana. Not a climber? Stay at a highland lodge instead.','Point Lenana trek|Sirimon route|Lodge wildlife hides'],
+['Samburu','kenya','north','Kenya','Wilderness','wildlife,culture','1,2,6,7,8,9,10','3–4 days','🦒','#c4622d,#3D2056','photo-1516426122078-c23e76319801','Wild northern country with species you will not see elsewhere.','Home to the “Special Five”: Grevy’s zebra, reticulated giraffe, Somali ostrich, Beisa oryx and gerenuk.','Meet the Special Five|Leopards by the river|Samburu manyatta visit'],
+['Tsavo','kenya','south','Kenya','Safari','wildlife,adventure','1,2,6,7,8,9,10','3–4 days','🐘','#b5532f,#47285F','photo-1549366021-9f761d450615','Kenya’s biggest park, painted in red dust.','Tsavo East and West form one of the largest protected areas on earth, famous for red-dusted elephants.','Red elephants|Mzima Springs|Shetani lava flows'],
+['Lamu Island','kenya','coast','Kenya','Culture & Coast','culture,romance,beach,food','1,2,3,8,9,10,12','3–5 days','⛵','#D4A020,#47285F','','Donkeys, dhows and a 700-year-old Swahili town.','A car-free UNESCO old town with carved doors, rooftop dinners and the long empty sands of Shela.','Dhow sunset sail|Old Town walk|Swahili seafood'],
+['Watamu','kenya','coast','Kenya','Marine Park','beach,adventure,romance','1,2,3,8,9,10,12','3–5 days','🐢','#2aa7a0,#301A44','','Turtles, coral gardens and quiet blue lagoons.','Snorkel the marine park, join turtle conservation work and drift to the Mida Creek mangroves.','Marine park snorkel|Turtle watch|Mida Creek boardwalk'],
+['Lake Nakuru','kenya','rift','Kenya','Rhinos & Flamingos','wildlife,adventure','1,2,6,7,8,9,10,12','1–2 days','🦏','#d86a8f,#47285F','','Rhinos on the shore, birds by the thousand.','A compact park where black and white rhinos roam and the lake edge turns pink with flamingos at times.','Rhino tracking|Baboon Cliff view|Birdwatching'],
+['Hell’s Gate & Naivasha','kenya','rift','Kenya','Active escape','adventure,wildlife','1,2,6,7,8,9,12','1–2 days','🚴','#8a9a3b,#301A44','','Cycle beside giraffes and hike through a gorge.','Bike or walk among zebras, climb the gorge, soak in hot springs and cruise Lake Naivasha at sunset.','Gorge hike|Cycling safari|Boat ride with hippos'],
+['Laikipia','kenya','highlands','Kenya','Conservancies','wildlife,adventure,romance','1,2,6,7,8,9,10,12','3–4 days','🐆','#b88a4a,#3D2056','','Private wilderness, night drives and sky beds.','Conservancies where you can walk, ride horses or camel trek and sleep under open stars.','Guided bush walks|Night game drives|Sleep-out sky beds'],
+['Nairobi National Park','kenya','rift','Kenya','City safari','wildlife,city,food','1,2,6,7,8,9,10,12','1 day','🦓','#6aa84f,#301A44','','Lions with a skyline behind them.','Wildlife against the Nairobi skyline, plus the elephant orphanage, giraffe centre and city restaurants.','Morning game drive|Giraffe Centre|Karen dining'],
+['Zanzibar','africa','','Tanzania','Island','beach,culture,romance,food','1,2,6,7,8,9,10,12','4–6 days','🌴','#1fb5c8,#47285F','photo-1540541338287-41700207dee6','Spice island, Swahili soul, turquoise sea.','Wander Stone Town, tour spice farms, then settle into the beaches of Nungwi or Paje.','Stone Town walk|Spice farm tour|Sunset dhow cruise'],
+['Serengeti','africa','','Tanzania','Wildlife','wildlife,adventure','1,2,3,6,7,8,9,10','4–6 days','🦁','#d68a2e,#47285F','photo-1516426122078-c23e76319801','Endless plains and the world’s greatest wildlife show.','Over a million wildebeest on the move, with calving in the south from January and river crossings in the north from July.','Migration herds|Dawn balloon|Big cat spotting'],
+['Cape Town','africa','','South Africa','City & Coast','city,culture,romance,food','1,2,3,11,12','5–7 days','🏙️','#3f7fb5,#47285F','photo-1580060839134-75a5edca2e99','Mountain, ocean and vineyards in one skyline.','Ride the cable car up Table Mountain, meet penguins at Boulders and taste your way through the Winelands.','Table Mountain|Boulders penguins|Stellenbosch wines'],
+['Victoria Falls','africa','','Zambia & Zimbabwe','Adventure','adventure,wildlife','3,4,5,6,8,9,10','2–4 days','🌈','#3b9a7a,#301A44','photo-1568625365547-1ab4bc9f7d7c','The smoke that thunders, and a swim at the edge.','Bungee, raft the Zambezi or swim in Devil’s Pool at low water. For calmer days, cruise upriver at sunset.','Devil’s Pool swim|White-water rafting|Helicopter flight'],
+['Kruger','africa','','South Africa','Big Five','wildlife,adventure','4,5,6,7,8,9,10','3–5 days','🐃','#a8793a,#3D2056','','Self-drive or guided Big Five country.','Dry winter months pull animals to the rivers, which makes sightings easy and photography superb.','Big Five drives|Walking safaris|Private lodges'],
+['Rwanda Gorillas','africa','','Rwanda','Primates','wildlife,adventure','1,2,6,7,8,9,12','3–4 days','🦍','#4e7d5b,#301A44','','An hour with mountain gorillas you will never forget.','Trek the Volcanoes National Park forest, then relax in clean, calm Kigali. A short hop from Nairobi.','Gorilla trek|Golden monkey tracking|Kigali city tour'],
+['Marrakech','africa','','Morocco','Culture & Food','culture,food,city,romance','3,4,5,9,10,11','4–5 days','🕌','#c9553b,#3D2056','','Souks, riads and rooftop mint tea.','Get lost in the medina, soak in a hammam and take a day trip to the Atlas Mountains or the Agafay desert.','Jemaa el-Fnaa at dusk|Riad stay|Atlas day trip'],
+['Mauritius','africa','','Mauritius','Island luxury','beach,romance,food','5,6,7,8,9,10,11','5–7 days','🌺','#14a0a8,#47285F','','Lagoons, waterfalls and Creole flavour.','Swim in calm lagoons, hike Le Morne, see the Seven Coloured Earths and eat rich Creole street food.','Catamaran lagoon day|Le Morne hike|Port Louis markets'],
+['Dubai','international','','UAE','City escape','city,adventure,culture,food','1,2,3,11,12','4–6 days','🌃','#b58a3a,#301A44','photo-1512453979798-5ea266f8880c','Futuristic skyline meets golden dunes.','Ascend the Burj Khalifa, haggle in the souks and ride dunes in a 4×4. A short flight from Nairobi.','Burj Khalifa|Desert safari BBQ|Gold and spice souks'],
+['Maldives','international','','Maldives','Island','beach,romance','1,2,3,4,11,12','5–7 days','🐠','#18b4c4,#47285F','photo-1514282401047-d77a71a49c35','Overwater villas above a glass-clear lagoon.','Breakfast on your deck, snorkelling with turtles and rays and sandbank picnics: the ultimate honeymoon.','Overwater villa|House-reef snorkel|Private sandbank dinner'],
+['Bali','international','','Indonesia','Culture & Beach','culture,beach,romance,food','4,5,6,7,8,9,10','6–9 days','🛕','#6a9f4a,#47285F','photo-1537996194471-e657df975ab4','Rice terraces, temples and slow tropical mornings.','Lush Ubud, surf-loved Uluwatu and sea temples at Tanah Lot, balancing wellness, culture and beaches.','Tegallalang terraces|Uluwatu sunset|Cooking class'],
+['Santorini','international','','Greece','Romance','romance,beach,culture,food','4,5,6,9,10','3–5 days','💙','#3d78c9,#47285F','photo-1570077188670-e3a8d69ac5ff','Whitewashed cliffs and the Aegean’s best sunset.','Perched on a flooded volcano, villages glow at dusk. Sail the caldera and taste volcanic wines.','Oia sunset|Caldera cruise|Volcanic wine tasting'],
+['Paris','international','','France','City & Culture','city,culture,romance,food','4,5,6,9,10,12','4–6 days','🥐','#9c6ab5,#301A44','photo-1502602898657-3e91760cbb34','Art, cafés and a city that rewards wandering.','See the Eiffel Tower sparkle, lose hours in the Louvre and climb Montmartre between croissants.','Eiffel Tower at night|Louvre|Seine evening cruise'],
+['Istanbul','international','','Türkiye','East meets West','culture,city,food','4,5,9,10,11','4–5 days','🕍','#c0653a,#3D2056','','Two continents, one unforgettable skyline.','Domes and minarets, Bosphorus ferries, the Grand Bazaar and breakfasts that last all morning.','Bosphorus cruise|Grand Bazaar|Turkish breakfast'],
+['Phuket & Phi Phi','international','','Thailand','Island hopping','beach,adventure,food,city','1,2,3,11,12','6–8 days','🛶','#19a8a0,#47285F','','Limestone cliffs, street food and island days.','Hop between islands by longtail, snorkel at Maya Bay and finish with night markets and Thai massage.','Island-hopping boat day|Street food tour|Old Town stroll'],
+['Tokyo','international','','Japan','Neon & tradition','city,culture,food','3,4,5,10,11','6–9 days','🗼','#d4527a,#301A44','','Ramen counters, quiet shrines and glittering crossings.','Wander from Shibuya to Asakusa, ride the bullet train to Kyoto and eat your way through every neighbourhood.','Shibuya crossing|Sushi and ramen|Kyoto day trip'],
+['Rome','international','','Italy','Ancient & delicious','culture,food,city,romance','4,5,6,9,10','4–5 days','🏛️','#c98b3e,#47285F','','Walk through 2,000 years before lunch.','The Colosseum, Vatican, Trevi Fountain and Trastevere trattorias, all within walking reach.','Colosseum|Vatican museums|Trastevere dinner']
+];
+var VM={all:['✨','Everything: every place, every mood.'],wildlife:['🦁','Wildlife: where the animals take centre stage.'],beach:['🏝️','Beach: salt, sand and slow mornings.'],adventure:['🧗','Adventure: heart rates up, phones down.'],culture:['🏛️','Culture: stories, streets and living traditions.'],romance:['💜','Romance: sunsets for two.'],city:['🌆','City life: skylines, markets and late nights.'],food:['🍜','Food: travel with an appetite.']},
+ VC={all:'#7B4EA0',wildlife:'#b5722a',beach:'#1596a8',adventure:'#c0502d',culture:'#8a4a8f',romance:'#c2487f',city:'#3d5fa8',food:'#c78a1f'};
+var D={};R.forEach(function(r,i){D[r[0]]={i:i,t:r[1],r:r[2],c:r[3],l:r[4],v:r[5].split(','),b:r[6].split(',').map(Number),s:r[7],e:r[8],g:r[9].split(','),p:r[10],q:r[11],x:r[12],h:r[13].split('|')}});
+var grid=$('#destGrid'),saved=[],toast=$('#dxToast'),tt,cur=null,current='kenya',region='all',vibe='all',timer;
+try{saved=JSON.parse(localStorage.getItem('juwamWish')||'[]')}catch(e){}
+function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2200)}
+function grad(d){return 'linear-gradient(135deg,'+d.g[0]+','+d.g[1]+')'}
+
+/* build cards */
+grid.innerHTML=R.map(function(r){var d=D[r[0]],n=r[0];
+ return '<a class="image-card dx-in" href="#" data-destination="'+n+'" style="--g:'+grad(d)+'"'+(d.t!=='kenya'?' hidden':'')+'>'+
+ (d.p?'<img src="'+U+d.p+'?w=900&q=85" alt="'+n+'" loading="lazy" onerror="this.remove()">':'<span class="dx-ph" aria-hidden="true">'+d.e+'</span>')+
+ '<div class="image-card-info"><span>'+d.c+' · '+d.l+'</span><h3>'+n+'</h3><p>'+d.q+'</p></div>'+
+ '<span class="dx-glare"></span><span class="dx-badge"><i class="fa-regular fa-clock"></i> '+d.s+'</span><button class="dx-heart" type="button" aria-label="Save '+n+'"><i class="fa-regular fa-heart"></i></button><button class="dx-read" type="button" aria-label="Open the '+n+' guide"><i class="fa-solid fa-arrow-right"></i></button></a>'}).join('');
+var cards=[].slice.call(grid.children);
+cards.forEach(function(c){c.dataset.cat=D[c.dataset.destination].t;c.dataset.region=D[c.dataset.destination].r;
+ if(!reduce&&matchMedia('(hover:hover)').matches){
+  c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transition='transform .1s';c.style.transform='perspective(900px) rotateY('+(x-.5)*9+'deg) rotateX('+(.5-y)*9+'deg) translateY(-6px)';c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')});
+  c.addEventListener('mouseleave',function(){c.style.transition='transform .5s';c.style.transform=''})}});
+
+/* tabs, regions, moods */
+var tabs=[].slice.call(document.querySelectorAll('.dest-tab')),chips=$('#regionChips'),chipBtns=[].slice.call(chips.querySelectorAll('.region-chip')),ind=$('.dest-indicator'),bar=$('.dest-tabs'),note=$('#destNote'),
+ notes={kenya:'Twelve Kenyan favourites, from savannah to shoreline. Filter by region below.',africa:'Beyond Kenya: safaris, islands, gorillas and ancient cities.',international:'Long-haul inspiration: skylines, islands and cultural classics.'};
+tabs.forEach(function(t){t.querySelector('.count').textContent=cards.filter(function(c){return c.dataset.cat===t.dataset.tab}).length});
+function moveInd(){var t=tabs.filter(function(x){return x.getAttribute('aria-selected')==='true'})[0];if(!t||!ind)return;ind.style.width=t.offsetWidth+'px';ind.style.transform='translateX('+t.offsetLeft+'px)'}
+function match(c){var d=D[c.dataset.destination];if(vibe!=='all')return d.v.indexOf(vibe)>-1;return d.t===current&&(current!=='kenya'||region==='all'||d.r===region)}
+function render(){
+ var n=0;document.body.classList.toggle('mood',vibe!=='all');
+ cards.forEach(function(c){var s=match(c);c.hidden=!s;if(s){c.style.setProperty('--i',n);c.classList.toggle('wide',n%7===0&&n>0);c.classList.remove('dx-pop');void c.offsetWidth;c.classList.add('dx-pop','show');n++}});
+ var old=grid.querySelector('.dx-empty');if(old)old.remove();
+ chips.hidden=current!=='kenya'||vibe!=='all';
+ tabs.forEach(function(t){var on=t.dataset.tab===current;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+ note.textContent=vibe==='all'?notes[current]:n+' places match this mood across Kenya, Africa and beyond.';
+ $('#dxMood').textContent=vibe==='all'?'':VM[vibe][1];
+ var col=VC[vibe];document.documentElement.style.setProperty('--dx',col);
+ document.querySelector('meta[name=theme-color]').content=col;
+ moveInd();
+}
+function swap(){clearTimeout(timer);if(reduce){render();return}grid.classList.add('is-leaving');timer=setTimeout(function(){render();grid.classList.remove('is-leaving')},190)}
+function select(n){if(n===current&&vibe==='all')return;current=n;region='all';vibe='all';setVibeBtn('all');chipBtns.forEach(function(b){b.classList.toggle('active',b.dataset.region==='all')});tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===current)});moveInd();swap();if(history.replaceState)history.replaceState(null,'','#'+n)}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){select(t.dataset.tab)});t.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(n!==null){e.preventDefault();tabs[n].focus();select(tabs[n].dataset.tab)}})});
+chipBtns.forEach(function(b){b.addEventListener('click',function(){region=b.dataset.region;chipBtns.forEach(function(x){x.classList.toggle('active',x===b)});swap()})});
+function setVibeBtn(v){[].forEach.call(document.querySelectorAll('.dx-vibe'),function(x){x.classList.toggle('on',x.dataset.v===v)})}
+$('#dxVibes').addEventListener('click',function(e){var b=e.target.closest('.dx-vibe');if(!b)return;var v=b.dataset.v;
+ if(v==='surprise'){var k=Object.keys(D),n=k[Math.floor(Math.random()*k.length)];vibe='all';setVibeBtn('all');current=D[n].t;render();open(n);say('🎲 How about '+n+'?');return}
+ vibe=v;setVibeBtn(v);swap();
+ if(v!=='all'){setTimeout(function(){grid.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},260)}});
+var h=location.hash.replace('#','');if(notes[h])current=h;
+render();ind.style.transition='none';moveInd();requestAnimationFrame(function(){requestAnimationFrame(function(){ind.style.transition=''})});
+addEventListener('resize',moveInd);
+
+/* marquee, progress, parallax */
+var names=Object.keys(D),mk='';names.concat(names).forEach(function(n){mk+='<span data-go="'+n+'">'+n+'</span>'});$('#dxTrack').innerHTML=mk;
+$('#dxTrack').addEventListener('click',function(e){var s=e.target.closest('[data-go]');if(s)open(s.dataset.go)});
+var pr=$('#dxProgress'),ht=$('#dxHeroText');
+function onScroll(){var el=document.documentElement,p=el.scrollTop/(el.scrollHeight-el.clientHeight||1);pr.style.transform='scaleX('+p+')';if(!reduce&&el.scrollTop<700){ht.style.transform='translateY('+el.scrollTop*.18+'px)';ht.style.opacity=1-el.scrollTop/800}}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* wishlist */
+function syncHearts(){cards.forEach(function(c){var on=saved.indexOf(c.dataset.destination)>-1,b=c.querySelector('.dx-heart');b.classList.toggle('on',on);b.firstChild.className=on?'fa-solid fa-heart':'fa-regular fa-heart'});
+ var sv=$('#dxSave');if(cur){var on=saved.indexOf(cur)>-1;sv.classList.toggle('on',on);sv.firstChild.className=on?'fa-solid fa-heart':'fa-regular fa-heart'}}
+var wl=$('#dxWishList');
+function drawWish(){$('#dxWishCount').textContent=saved.length;
+ wl.innerHTML=saved.length?saved.map(function(n){return '<li><a href="#" data-open="'+n+'">'+n+'</a><button data-rm="'+n+'" aria-label="Remove '+n+'"><i class="fa-solid fa-xmark"></i></button></li>'}).join(''):'<li class="empty">Tap a heart to start your list.</li>';
+ $('#dxWishPlan').style.display=saved.length?'':'none';try{localStorage.setItem('juwamWish',JSON.stringify(saved))}catch(e){}syncHearts()}
+function toggle(n){var i=saved.indexOf(n);if(i>-1){saved.splice(i,1);say(n+' removed')}else{saved.push(n);say(n+' saved to your wishlist')}drawWish()}
+$('#dxWishBtn').addEventListener('click',function(){var o=$('#dxWish').classList.toggle('open');this.setAttribute('aria-expanded',o)});
+wl.addEventListener('click',function(e){var r=e.target.closest('[data-rm]'),o=e.target.closest('[data-open]');if(r)toggle(r.dataset.rm);if(o){e.preventDefault();open(o.dataset.open)}});
+function fill(v){var f=document.querySelector('#modalFields [name*=dest i],#modalFields [name*=interest i]');if(f&&!f.value)f.value=v}
+$('#dxWishPlan').addEventListener('click',function(){setTimeout(function(){fill(saved.join(', '))},350)});
+
+/* drawer */
+var dr=$('#dxDrawer'),sc=$('#dxScrim');
+function vis(){return cards.filter(function(c){return !c.hidden})}
+function open(n){var d=D[n];if(!d)return;cur=n;
+ var c=cards.filter(function(x){return x.dataset.destination===n})[0],img=c.querySelector('img');
+ $('#dxHero').style.cssText='--g:'+grad(d)+';'+(img?'background-image:url("'+img.src+'")':'');
+ $('#dxSub').textContent=d.c+' · '+d.l;$('#dxName').textContent=n;
+ $('#dxBody').innerHTML='<p class="dx-quote">'+d.q+'</p><p>'+d.x+'</p><div class="dx-facts"><div class="dx-fact"><i class="fa-regular fa-clock"></i><b>'+d.s+'</b><small>Ideal stay</small></div><div class="dx-fact"><i class="fa-regular fa-face-smile"></i><b>'+d.v.slice(0,2).join(' & ')+'</b><small>Best for</small></div><div class="dx-fact"><i class="fa-regular fa-sun"></i><b>'+d.b.length+' months</b><small>Great to go</small></div></div><h4>Best time to visit</h4><div class="dx-months">'+M.map(function(m,i){return '<span class="'+(d.b.indexOf(i+1)>-1?'best':'')+'">'+m+'</span>'}).join('')+'</div><h4>Experiences you will love</h4><ul class="dx-list">'+d.h.map(function(x){return '<li><i class="fa-solid fa-star"></i><span>'+x+'</span></li>'}).join('')+'</ul>';
+ $('#dxPlan').dataset.destination=n;$('#dxBody').scrollTop=0;
+ dr.classList.add('open');sc.classList.add('open');dr.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';syncHearts();$('#dxClose').focus()}
+function close(){dr.classList.remove('open');sc.classList.remove('open');dr.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+function step(k){var v=vis(),i=v.map(function(c){return c.dataset.destination}).indexOf(cur);open(v[(i<0?0:i+k+v.length)%v.length].dataset.destination)}
+sc.addEventListener('click',close);$('#dxClose').addEventListener('click',close);
+$('#dxPrev').addEventListener('click',function(){step(-1)});$('#dxNext').addEventListener('click',function(){step(1)});
+$('#dxSave').addEventListener('click',function(){toggle(cur)});
+document.addEventListener('keydown',function(e){if(!dr.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('#dxPlan').addEventListener('click',function(){close();var n=cur;setTimeout(function(){fill(n)},350)});
+grid.addEventListener('click',function(e){var c=e.target.closest('.image-card');if(!c)return;e.preventDefault();e.stopPropagation();if(e.target.closest('.dx-heart'))toggle(c.dataset.destination);else open(c.dataset.destination)},true);
+drawWish();
+})();
+</script>
+</body></html>
